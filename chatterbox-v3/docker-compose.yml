@@ -1,0 +1,45 @@
+name: chatterbox-v3
+
+services:
+  chatterbox-tts:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: chatterbox-v3:latest
+    # GPU access: requires the NVIDIA Container Toolkit on the host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    environment:
+      - TQDM_DISABLE=1
+    volumes:
+      # Model weights are cached here so they download only once
+      - ~/.cache/huggingface:/root/.cache/huggingface
+      - ./personas:/app/personas
+    ports:
+      # Localhost only: this API can create and delete personas and has no login.
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 600s
+    restart: unless-stopped
+
+  litellm:
+    image: ghcr.io/berriai/litellm:main-v1.82.3
+    volumes:
+      - ./litellm_config.yaml:/app/config.yaml
+    ports:
+      # Localhost only until you add an API key (see README).
+      - "127.0.0.1:4000:4000"
+    command: ["--port", "4000", "--config", "/app/config.yaml"]
+    depends_on:
+      chatterbox-tts:
+        condition: service_healthy
+    restart: unless-stopped

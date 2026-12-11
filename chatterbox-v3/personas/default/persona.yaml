@@ -1,0 +1,17 @@
+# Uses the model's built-in voice because it has no reference clips.
+description: Built-in Chatterbox voice, for testing the deployment
+language: en
+references: {}
+exaggeration: 0.5
+cfg_weight: 0.5
+temperature: 0.8
+styles:
+  calm:
+    exaggeration: 0.35
+    cfg_weight: 0.5
+  excited:
+    exaggeration: 0.8
+    cfg_weight: 0.3
+  dramatic:
+    exaggeration: 1.0
+    cfg_weight: 0.3

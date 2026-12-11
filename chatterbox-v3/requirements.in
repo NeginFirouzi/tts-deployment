@@ -1,0 +1,8 @@
+torch==2.6.0+cu124
+torchaudio==2.6.0+cu124
+chatterbox-tts @ git+https://github.com/resemble-ai/chatterbox.git@5de7a54aa4e5e2baadb0182dde554908b48b85c2
+python-multipart
+pyyaml
+soundfile
+uvicorn
+fastapi

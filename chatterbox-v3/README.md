@@ -23,10 +23,10 @@ docker run --rm --gpus all ubuntu:22.04 nvidia-smi
 
 ## Quick start
 
-Copy this repository to your GPU machine (clone it, or use **Code → Download ZIP** on GitHub and unzip it), then open a terminal in the folder:
+Copy this repository to your GPU machine (clone it, or use **Code → Download ZIP** on GitHub and unzip it), then open a terminal in the `chatterbox-v3` folder:
 
 ```bash
-cd chatterbox-v3
+cd chatterbox-v3        # from the top of the downloaded repo
 docker compose up -d --build
 docker compose logs -f chatterbox-tts
 ```
@@ -264,4 +264,4 @@ uv pip compile requirements.in --python-version 3.11 --python-platform x86_64-un
 
 ## License
 
-[MIT](LICENSE)
+[MIT](../LICENSE)

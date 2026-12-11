@@ -1,0 +1,17 @@
+# Personas you create hold voice recordings: keep them out of the repo.
+personas/*
+!personas/default/
+!personas/default/persona.yaml
+
+# Generated audio
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.opus
+
+# Local settings and Python leftovers
+.env
+__pycache__/
+*.pyc
+.venv/
